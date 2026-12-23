@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Rabi 🌻</title>
+  <!-- Tailwind CSS for responsive layout & utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans for crisp modern readability & Dancing Script for romantic accents -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ease-silky: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 248, 220, 0.95) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 228, 214, 0.9) 0%, transparent 55%),
+        radial-gradient(circle at 50% 50%, #fff7db 0%, #ffebc0 55%, #f9dfcf 100%);
+      color: #46311d;
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .font-script {
+      font-family: 'Dancing Script', Georgia, cursive;
+    }
+
+    /* Ambient floating sparkles, petals & hearts layer */
+    #ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .ambient-particle {
+      position: absolute;
+      top: -40px;
+      will-change: transform, opacity;
+      opacity: 0;
+      animation: driftDown linear infinite;
+      user-select: none;
+    }
+
+    .ambient-particle.drift-up {
+      top: auto;
+      bottom: -36px;
+      animation-name: driftUp;
+    }
+
+    @keyframes driftDown {
+      0% {
+        transform: translate3d(0, -30px, 0) rotate(0deg) scale(0.9);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.78;
+      }
+      50% {
+        transform: translate3d(26px, 50vh, 0) rotate(160deg) scale(1);
+      }
+      88% {
+        opacity: 0.78;
+      }
+      100% {
+        transform: translate3d(-18px, 110vh, 0) rotate(320deg) scale(0.9);
+        opacity: 0;
+      }
+    }
+
+    @keyframes driftUp {
+      0% {
+        transform: translate3d(0, 20px, 0) scale(0.75);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.8;
+      }
+      50% {
+        transform: translate3d(-22px, -48vh, 0) scale(1.05);
+      }
+      88% {
+        opacity: 0.65;
+      }
+      100% {
+        transform: translate3d(18px, -108vh, 0) scale(0.85);
+        opacity: 0;
+      }
+    }
+
+    /* Main responsive card stage */
+    .stage {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 440px;
+      min-height: 555px;
+      display: grid;
+      align-items: center;
+      /* Smooth float-up entrance for the whole experience */
+      animation: stageEntrance 0.9s var(--ease-silky) forwards;
+    }
+
+    @keyframes stageEntrance {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 28px, 0) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    /* Individual sliding glassmorphism cards (stacked in the same grid cell) */
+    .screen {
+      grid-area: 1 / 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 253, 248, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(245, 194, 92, 0.42);
+      border-radius: 30px;
+      padding: 32px 24px;
+      box-shadow:
+        0 24px 55px rgba(155, 102, 24, 0.12),
+        0 6px 18px rgba(245, 184, 65, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      will-change: transform, opacity;
+      transition:
+        transform 0.85s var(--ease-silky),
+        opacity 0.65s var(--ease-silky);
+    }
+
+    .screen-active {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .screen-exit-left {
+      transform: translate3d(-112%, 0, 0) scale(0.94);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .screen-enter-right {
+      transform: translate3d(112%, 0, 0) scale(0.94);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* MCQ button styling with silky lift, subtle glow & tactile press */
+    .mcq-btn {
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 18px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #54371b;
+      background: linear-gradient(135deg, #ffffff 0%, #fff6d9 100%);
+      border: 1.5px solid rgba(240, 192, 82, 0.72);
+      box-shadow:
+        0 6px 16px rgba(217, 155, 38, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      will-change: transform;
+      transition:
+        transform 0.35s var(--ease-silky),
+        box-shadow 0.35s var(--ease-silky),
+        border-color 0.35s ease,
+        background 0.35s ease;
+    }
+
+    .mcq-btn:hover {
+      transform: translate3d(0, -3px, 0) scale(1.015);
+      border-color: #f59e0b;
+      background: linear-gradient(135deg, #fffdf4 0%, #ffea9e 100%);
+      box-shadow:
+        0 12px 24px rgba(245, 158, 11, 0.22),
+        0 0 0 4px rgba(253, 224, 71, 0.24);
+    }
+
+    .mcq-btn:active {
+      transform: translate3d(0, 0, 0) scale(0.975);
+      transition-duration: 0.12s;
+    }
+
+    .opt-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: rgba(253, 230, 138, 0.48);
+      font-size: 1.15rem;
+      transition: transform 0.35s var(--ease-silky);
+    }
+
+    .mcq-btn:hover .opt-icon {
+      transform: scale(1.12) rotate(6deg);
+    }
+
+    /* Smooth reveal elements on Screen 2 */
+    .reveal-title {
+      opacity: 0;
+      transform: translate3d(0, 16px, 0) scale(0.95);
+      will-change: transform, opacity;
+      transition:
+        transform 0.8s var(--ease-silky),
+        opacity 0.7s var(--ease-silky);
+    }
+
+    .reveal-title.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    /* Sunflower bouquet smooth bloom & gentle sway */
+    .bouquet-wrap {
+      transform-origin: bottom center;
+      opacity: 0;
+      transform: translate3d(0, 32px, 0) scale(0.68);
+      will-change: transform, opacity;
+      transition:
+        transform 1.15s var(--ease-silky),
+        opacity 0.9s var(--ease-silky);
+    }
+
+    .bouquet-wrap.bloomed {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .bouquet-sway {
+      transform-origin: bottom center;
+      animation: gentleSway 4.6s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    @keyframes gentleSway {
+      0%, 100% {
+        transform: rotate(-1.6deg) translate3d(0, 0, 0);
+      }
+      50% {
+        transform: rotate(1.6deg) translate3d(0, -4px, 0);
+      }
+    }
+
+    /* Heartfelt message fade-up */
+    .love-msg {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+      will-change: transform, opacity;
+      transition:
+        opacity 0.9s var(--ease-silky),
+        transform 0.9s var(--ease-silky);
+    }
+
+    .love-msg.visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .pulse-heart {
+      display: inline-block;
+      animation: heartBeat 1.5s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      22% { transform: scale(1.18); }
+      44% { transform: scale(1.04); }
+      66% { transform: scale(1.22); }
+    }
+
+    /* Subtle Replay pill button */
+    .replay-btn {
+      margin-top: 14px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #8b5e34;
+      background: rgba(255, 248, 224, 0.9);
+      border: 1px solid rgba(217, 155, 38, 0.32);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.25s var(--ease-silky), background 0.25s ease, color 0.25s ease;
+    }
+
+    .replay-btn:hover {
+      transform: translate3d(0, -1px, 0);
+      background: #fef3c7;
+      color: #5c3d1e;
+    }
+
+    .replay-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Subtle sunflower icon float on Screen 1 */
+    .hero-sunflower {
+      animation: softFloat 3.6s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    @keyframes softFloat {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -5px, 0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating background sparkles, petals & tiny hearts -->
+  <div id="ambient-layer" aria-hidden="true"></div>
+
+  <!-- Main Glassmorphism Card Stage -->
+  <main class="stage" id="stage">
+
+    <!-- ================= SCREEN 1: Welcome & MCQ Card ================= -->
+    <section id="screen-1" class="screen screen-active text-center">
+      <!-- Cute top sunflower badge -->
+      <div class="hero-sunflower mb-4 inline-flex items-center justify-center w-16 h-16 rounded-full bg-amber-50 border border-amber-200/90 shadow-sm">
+        <span class="text-3xl" role="img" aria-label="sunflower">🌻</span>
+      </div>
+
+      <!-- Corrected Welcome Title -->
+      <h1 class="text-2xl sm:text-[1.75rem] font-bold text-amber-950 tracking-tight leading-snug mb-2.5">
+        Hey, you might be Rabi, right?
+      </h1>
+
+      <!-- Corrected Question Subtitle -->
+      <p class="text-[0.98rem] sm:text-base font-medium text-amber-900/80 leading-relaxed mb-7 max-w-[330px]">
+        Here's a question for you: Who do you think you are to me (Affan)?
+      </p>
+
+      <!-- 3 Responsive MCQ Options -->
+      <div class="w-full flex flex-col gap-3.5">
+        <button type="button" class="mcq-btn" data-choice="My love">
+          <span class="flex items-center gap-3.5">
+            <span class="opt-icon" aria-hidden="true">💛</span>
+            <span>My love</span>
+          </span>
+          <svg class="w-4 h-4 text-amber-600/70" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+
+        <button type="button" class="mcq-btn" data-choice="My broski">
+          <span class="flex items-center gap-3.5">
+            <span class="opt-icon" aria-hidden="true">😊</span>
+            <span>My broski</span>
+          </span>
+          <svg class="w-4 h-4 text-amber-600/70" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+
+        <button type="button" class="mcq-btn" data-choice="My baby">
+          <span class="flex items-center gap-3.5">
+            <span class="opt-icon" aria-hidden="true">🥰</span>
+            <span>My baby</span>
+          </span>
+          <svg class="w-4 h-4 text-amber-600/70" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="mt-6 text-xs font-medium text-amber-800/60 tracking-wide">
+        Choose one to reveal your surprise ✨
+      </p>
+    </section>
+
+    <!-- ================= SCREEN 2: The Reveal & Sunflower Bouquet ================= -->
+    <section id="screen-2" class="screen screen-enter-right text-center justify-between py-7">
+      <!-- Top playful heading -->
+      <div id="reveal-header" class="reveal-title w-full">
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-100/90 border border-amber-200 text-amber-800 text-xs font-semibold mb-2.5 tracking-wide">
+          Plot twist!
+        </span>
+        <h2 class="text-2xl sm:text-[1.7rem] font-bold text-amber-950 tracking-tight leading-tight">
+          You're all three, you vampieee! 💛
+        </h2>
+      </div>
+
+      <!-- Detailed Illustrated SVG Sunflower Bouquet wrapped in Kraft Paper with Satin Ribbon -->
+      <div id="bouquet-container" class="bouquet-wrap w-full flex items-center justify-center my-2">
+        <div class="bouquet-sway">
+          <svg viewBox="0 0 320 315" class="w-60 sm:w-64 h-auto drop-shadow-xl" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A warm sunflower bouquet wrapped in kraft paper with a soft satin ribbon">
+            <defs>
+              <!-- Cozy kraft paper gradients -->
+              <linearGradient id="kraftBack" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#c99c6b" />
+                <stop offset="100%" stop-color="#a27345" />
+              </linearGradient>
+              <linearGradient id="kraftFront" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ebd0a7" />
+                <stop offset="55%" stop-color="#d7ae78" />
+                <stop offset="100%" stop-color="#bc8d58" />
+              </linearGradient>
+              <!-- Soft satin rose ribbon gradient -->
+              <linearGradient id="ribbonGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fb7185" />
+                <stop offset="50%" stop-color="#f43f5e" />
+                <stop offset="100%" stop-color="#be123c" />
+              </linearGradient>
+              <!-- Layered golden-yellow petal gradients -->
+              <linearGradient id="petalOuter" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#facc15" />
+                <stop offset="100%" stop-color="#d97706" />
+              </linearGradient>
+              <linearGradient id="petalInner" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fef08a" />
+                <stop offset="65%" stop-color="#fde047" />
+                <stop offset="100%" stop-color="#eab308" />
+              </linearGradient>
+              <!-- Warm textured brown center gradient -->
+              <radialGradient id="centerGrad" cx="42%" cy="38%" r="58%">
+                <stop offset="0%" stop-color="#8b4d1d" />
+                <stop offset="55%" stop-color="#522c0e" />
+                <stop offset="100%" stop-color="#2e1605" />
+              </radialGradient>
+              <!-- Lush green leaf gradient -->
+              <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#4ade80" />
+                <stop offset="55%" stop-color="#22c55e" />
+                <stop offset="100%" stop-color="#15803d" />
+              </linearGradient>
+            </defs>
+
+            <!-- Back layer of cozy kraft wrapping paper -->
+            <path d="M84 122 L160 68 L236 122 L208 248 L112 248 Z" fill="url(#kraftBack)" stroke="#8b5e34" stroke-width="1.8" stroke-linejoin="round" />
+
+            <!-- Soft tissue paper peeking from top -->
+            <path d="M104 114 Q130 78 160 88 Q190 78 216 114 L204 148 L116 148 Z" fill="#fffaf0" opacity="0.88" />
+
+            <!-- Stems -->
+            <g stroke="#15803d" stroke-width="6.5" stroke-linecap="round">
+              <line x1="160" y1="115" x2="160" y2="232" />
+              <line x1="110" y1="138" x2="150" y2="232" />
+              <line x1="210" y1="138" x2="170" y2="232" />
+              <line x1="134" y1="162" x2="155" y2="232" />
+              <line x1="186" y1="162" x2="165" y2="232" />
+            </g>
+
+            <!-- Layered green leaves -->
+            <g fill="url(#leafGrad)" stroke="#166534" stroke-width="1.2">
+              <path d="M114 170 C74 144, 68 112, 106 134 C118 141, 122 162, 114 170 Z" />
+              <path d="M206 170 C246 144, 252 112, 214 134 C202 141, 198 162, 206 170 Z" />
+              <path d="M138 142 C108 98, 122 70, 148 106 Z" />
+              <path d="M182 142 C212 98, 198 70, 172 106 Z" />
+              <path d="M96 188 C58 172, 54 148, 92 166 Z" />
+              <path d="M224 188 C262 172, 266 148, 228 166 Z" />
+            </g>
+
+            <!-- Sunflowers injected dynamically with layered petals & textured centers -->
+            <g id="sunflowers-group"></g>
+
+            <!-- Delicate baby's breath accents -->
+            <g fill="#fffdf8" stroke="#efe4ce" stroke-width="0.9">
+              <circle cx="94" cy="112" r="5" />
+              <circle cx="102" cy="104" r="3.8" />
+              <circle cx="226" cy="110" r="5" />
+              <circle cx="218" cy="102" r="3.8" />
+              <circle cx="132" cy="82" r="4.2" />
+              <circle cx="188" cy="82" r="4.2" />
+              <circle cx="86" cy="150" r="3.8" />
+              <circle cx="234" cy="150" r="3.8" />
+            </g>
+
+            <!-- Front folded kraft paper wrap -->
+            <path d="M88 180 L160 208 L232 180 L185 296 L135 296 Z" fill="url(#kraftFront)" stroke="#9c6f42" stroke-width="1.8" stroke-linejoin="round" />
+            <!-- Soft paper fold shadows -->
+            <path d="M88 180 L160 296 L135 296 Z" fill="rgba(120,76,34,0.12)" />
+            <path d="M232 180 L160 296 L185 296 Z" fill="rgba(255,255,255,0.18)" />
+
+            <!-- Soft Satin Ribbon & Bow -->
+            <g transform="translate(160, 232)">
+              <!-- Ribbon waist band -->
+              <rect x="-32" y="-5" width="64" height="10" rx="5" fill="url(#ribbonGrad)" opacity="0.92" />
+              <!-- Flowing ribbon tails -->
+              <path d="M-8 5 C-14 22, -22 36, -32 48 L-18 42 L-13 54 C-6 38, -2 22, 2 6 Z" fill="url(#ribbonGrad)" />
+              <path d="M8 5 C14 22, 22 36, 32 48 L18 42 L13 54 C6 38, 2 22, -2 6 Z" fill="url(#ribbonGrad)" />
+              <!-- Left & Right satin bow loops -->
+              <path d="M-4 0 C-38 -26, -44 18, -4 6 Z" fill="url(#ribbonGrad)" stroke="#9f1239" stroke-width="1.2" />
+              <path d="M4 0 C38 -26, 44 18, 4 6 Z" fill="url(#ribbonGrad)" stroke="#9f1239" stroke-width="1.2" />
+              <!-- Center satin knot -->
+              <rect x="-10" y="-7.5" width="20" height="15" rx="6" fill="#fb7185" stroke="#9f1239" stroke-width="1.2" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Heartfelt closing message + Replay button -->
+      <div id="love-message" class="love-msg w-full">
+        <p class="font-script text-[2.25rem] sm:text-[2.55rem] text-rose-600 leading-tight drop-shadow-sm">
+          I love you so much <span class="pulse-heart">❤️</span>
+        </p>
+        <p class="mt-1.5 text-xs font-medium text-amber-900/70 tracking-wide">
+          — Always yours, Affan 🌻
+        </p>
+        <button type="button" id="replay-btn" class="replay-btn" aria-label="Replay animation">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          Replay
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * Generates lush, layered SVG sunflowers with outer/inner golden petals
+     * and warm textured brown centers.
+     */
+    function buildSunflowers() {
+      const group = document.getElementById('sunflowers-group');
+      const svgNS = 'http://www.w3.org/2000/svg';
+      group.innerHTML = '';
+
+      const flowers = [
+        { cx: 160, cy: 96,  r: 36, petals: 14 }, // Center hero sunflower
+        { cx: 112, cy: 126, r: 30, petals: 12 }, // Left mid sunflower
+        { cx: 208, cy: 126, r: 30, petals: 12 }, // Right mid sunflower
+        { cx: 136, cy: 154, r: 26, petals: 12 }, // Left lower sunflower
+        { cx: 184, cy: 154, r: 26, petals: 12 }  // Right lower sunflower
+      ];
+
+      flowers.forEach((f) => {
+        const g = document.createElementNS(svgNS, 'g');
+        g.setAttribute('transform', `translate(${f.cx}, ${f.cy})`);
+
+        // Outer deeper golden-yellow petal ring (offset half a step for fullness)
+        for (let i = 0; i < f.petals; i++) {
+          const angle = (360 / f.petals) * i + 360 / (f.petals * 2);
+          const outerPetal = document.createElementNS(svgNS, 'ellipse');
+          outerPetal.setAttribute('cx', '0');
+          outerPetal.setAttribute('cy', String(-f.r * 0.78));
+          outerPetal.setAttribute('rx', String(f.r * 0.24));
+          outerPetal.setAttribute('ry', String(f.r * 0.56));
+          outerPetal.setAttribute('fill', 'url(#petalOuter)');
+          outerPetal.setAttribute('transform', `rotate(${angle})`);
+          g.appendChild(outerPetal);
+        }
+
+        // Inner bright golden-yellow petal ring
+        for (let i = 0; i < f.petals; i++) {
+          const angle = (360 / f.petals) * i;
+          const innerPetal = document.createElementNS(svgNS, 'ellipse');
+          innerPetal.setAttribute('cx', '0');
+          innerPetal.setAttribute('cy', String(-f.r * 0.74));
+          innerPetal.setAttribute('rx', String(f.r * 0.2));
+          innerPetal.setAttribute('ry', String(f.r * 0.52));
+          innerPetal.setAttribute('fill', 'url(#petalInner)');
+          innerPetal.setAttribute('stroke', '#d97706');
+          innerPetal.setAttribute('stroke-width', '0.45');
+          innerPetal.setAttribute('transform', `rotate(${angle})`);
+          g.appendChild(innerPetal);
+        }
+
+        // Warm textured brown center disk
+        const center = document.createElementNS(svgNS, 'circle');
+        center.setAttribute('cx', '0');
+        center.setAttribute('cy', '0');
+        center.setAttribute('r', String(f.r * 0.43));
+        center.setAttribute('fill', 'url(#centerGrad)');
+        center.setAttribute('stroke', '#3b1d06');
+        center.setAttribute('stroke-width', '1');
+        g.appendChild(center);
+
+        // Soft spiral seed dots for realistic warmth
+        const seedRingCount = 10;
+        for (let s = 0; s < seedRingCount; s++) {
+          const sa = (Math.PI * 2 * s) / seedRingCount;
+          const sr = f.r * 0.25;
+          const dot = document.createElementNS(svgNS, 'circle');
+          dot.setAttribute('cx', (Math.cos(sa) * sr).toFixed(1));
+          dot.setAttribute('cy', (Math.sin(sa) * sr).toFixed(1));
+          dot.setAttribute('r', '1.4');
+          dot.setAttribute('fill', '#d97706');
+          dot.setAttribute('opacity', '0.6');
+          g.appendChild(dot);
+        }
+
+        const innerSeed = document.createElementNS(svgNS, 'circle');
+        innerSeed.setAttribute('cx', '0');
+        innerSeed.setAttribute('cy', '0');
+        innerSeed.setAttribute('r', String(f.r * 0.11));
+        innerSeed.setAttribute('fill', '#a16207');
+        innerSeed.setAttribute('opacity', '0.4');
+        g.appendChild(innerSeed);
+
+        group.appendChild(g);
+      });
+    }
+
+    /**
+     * Spawns gentle floating sparkles, sunflower petals, and soft hearts.
+     */
+    function spawnAmbientParticles(symbols, count, direction = 'down', tag = 'base') {
+      const layer = document.getElementById('ambient-layer');
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = direction === 'up' ? 'ambient-particle drift-up' : 'ambient-particle';
+        el.dataset.tag = tag;
+        el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.fontSize = (13 + Math.random() * 13) + 'px';
+        el.style.animationDuration = (7 + Math.random() * 7) + 's';
+        el.style.animationDelay = (-Math.random() * 10) + 's';
+        layer.appendChild(el);
+      }
+    }
+
+    let revealTimers = [];
+
+    function clearRevealTimers() {
+      revealTimers.forEach((id) => clearTimeout(id));
+      revealTimers = [];
+    }
+
+    /**
+     * Smoothly slides from Screen 1 (MCQ) to Screen 2 (Reveal & Sunflower Bouquet).
+     */
+    function triggerReveal() {
+      clearRevealTimers();
+
+      const screen1 = document.getElementById('screen-1');
+      const screen2 = document.getElementById('screen-2');
+      const revealHeader = document.getElementById('reveal-header');
+      const bouquet = document.getElementById('bouquet-container');
+      const loveMsg = document.getElementById('love-message');
+
+      // Silky horizontal slide + fade transition
+      screen1.classList.remove('screen-active');
+      screen1.classList.add('screen-exit-left');
+
+      screen2.classList.remove('screen-enter-right');
+      screen2.classList.add('screen-active');
+
+      // Staggered reveal for effortless visual flow
+      revealTimers.push(setTimeout(() => {
+        revealHeader.classList.add('is-visible');
+      }, 220));
+
+      revealTimers.push(setTimeout(() => {
+        bouquet.classList.add('bloomed');
+        // Add celebratory upward & downward petals and soft hearts
+        spawnAmbientParticles(['💛', '❤️', '✨'], 8, 'up', 'reveal');
+        spawnAmbientParticles(['🌻', '🌼'], 7, 'down', 'reveal');
+      }, 420));
+
+      revealTimers.push(setTimeout(() => {
+        loveMsg.classList.add('visible');
+      }, 980));
+    }
+
+    /**
+     * Smoothly resets everything back to Screen 1 so Rabi can replay the surprise.
+     */
+    function resetExperience() {
+      clearRevealTimers();
+
+      const screen1 = document.getElementById('screen-1');
+      const screen2 = document.getElementById('screen-2');
+      const revealHeader = document.getElementById('reveal-header');
+      const bouquet = document.getElementById('bouquet-container');
+      const loveMsg = document.getElementById('love-message');
+
+      // Remove extra reveal particles gently
+      document.querySelectorAll('[data-tag="reveal"]').forEach((node) => node.remove());
+
+      // Slide back smoothly
+      screen2.classList.remove('screen-active');
+      screen2.classList.add('screen-enter-right');
+
+      screen1.classList.remove('screen-exit-left');
+      screen1.classList.add('screen-active');
+
+      // Reset inner reveal states after slide finishes
+      revealTimers.push(setTimeout(() => {
+        revealHeader.classList.remove('is-visible');
+        bouquet.classList.remove('bloomed');
+        loveMsg.classList.remove('visible');
+      }, 500));
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      buildSunflowers();
+      // Subtle floating sparkles & petals right from the start
+      spawnAmbientParticles(['✨', '🌼', '💛', '🌻'], 12, 'down', 'base');
+
+      document.querySelectorAll('.mcq-btn').forEach((btn) => {
+        btn.addEventListener('click', triggerReveal);
+      });
+
+      document.getElementById('replay-btn').addEventListener('click', resetExperience);
+    });
+  </script>
+</body>
+</html>
